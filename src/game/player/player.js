@@ -41,7 +41,7 @@ export class Player {
 
         // DEBUG //
         this.debug = {
-            hitbox: true,
+            hitbox: false,
             spritebox: false,
             animation: false,
         };
