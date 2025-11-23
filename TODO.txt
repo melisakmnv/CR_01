@@ -1,0 +1,29 @@
+Setup game
+
+Player : feature/character
+    - Add sprite sheet of every states  : feature/character-ui
+    - Add animation                     : feature/character-ui
+    - Changing state inputs             : feature/character-inputs
+    - Add collision logic               : feature/character-collision
+
+Background : feature/background
+    - Add sprite sheet of layers        : feature/background-ui
+    - Add animation                     : feature/background-ui
+
+Item : feature/items
+    - Add sprite sheet                  : feature/items-ui
+    - Add animation / movement          : feature/items-ui
+    - Add collision logic               : feature/items-collision
+
+Particles : 
+    - Add particles sprite sheet    
+
+Enemy 
+    - Add sprite sheet
+    - Add animation / movement
+    - Add collision logic
+
+Game
+    - Add points
+    - Add Score board
+    - Add floating message
