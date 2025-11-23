@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Kranky&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    background: #e7e7e7;
+}
+
+#canvas {
+    border: 5px solid rgb(181, 177, 177);
+    overflow: hidden;
+}
+
+#run_state,
+#jump_state,
+#slide_state,
+#jump_state,
+#fall_state,
+#hurt_state,
+#dead_state,
+#bg_layer01,
+#bg_layer02,
+#bg_layer03,
+#bg_layer04,
+#bg_layer05,
+#bg_layer06,
+#metal_spike,
+#med_post,
+#jelly,
+#pink_donut,
+#white_donut,
+#potion,
+#star_particle {
+    display: none;
+}
