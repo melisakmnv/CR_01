@@ -1,3 +1,5 @@
+import { Player } from "./player/player.js";
+
 export class Game {
     constructor(width, height) {
 
@@ -9,7 +11,7 @@ export class Game {
 
 
 
-        this.player = null;
+        this.player = new Player(this);
         this.background = null;
 
         // ITEMS //
@@ -37,11 +39,12 @@ export class Game {
     }
 
     update(deltaTime) {
+        this.player.update(deltaTime)
 
     }
 
     draw(context) {
-
+        this.player.draw(context)
     }
 
     // ADD ITEMS //

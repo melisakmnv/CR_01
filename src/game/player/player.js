@@ -1,12 +1,15 @@
+import InputHandler from "./input_control.js";
+import { Dead, Falling, Hurt, Jumping, Running, Sliding } from "./player_states.js";
+
 export class Player {
     constructor(game) {
         this.game = game;
         this.image = null;
         this.width = 0;
         this.height = 0;
-        this.x = 0;
-        this.y = 0;
-        this.groundMargin = 0;
+        this.groundMargin = 290;
+        this.x = 250;
+        this.y = this.game.height - this.height - this.groundMargin;
 
 
         // COLLISION HITBOX ATTRIBUTES //
@@ -27,7 +30,7 @@ export class Player {
         this.frameTimer = 0;
 
         // MOVEMENT INPUT KEYS ATTRIBUTES //
-        this.inputs = []
+        this.inputs = new InputHandler(this)
         this.velocityY = 0;
         this.gravity = 0.2;
         this.jumpHeight = 12;
@@ -35,20 +38,19 @@ export class Player {
         this.maxSpeed = 10;
 
         // STATE ATTIBUTES //
-        this.states = [];
-        // this.setState(1);
-        // this.currentState.enter()
+        this.states = [new Running(this), new Sliding(this), new Jumping(this), new Falling(this), new Hurt(this), new Dead(this)];
+        this.setState(1);
+        this.currentState.enter()
 
         // DEBUG //
         this.debug = {
-            hitbox: false,
-            spritebox: false,
-            animation: false,
+            hitbox: true,
+            spritebox: true,
+            animation: true,
         };
     }
 
     update(deltaTime) {
-
 
         // ANIMATE SPRITE //
         if (this.debug.animation) {
@@ -89,7 +91,8 @@ export class Player {
     }
 
     setState(state) {
-
+        this.currentState = this.states[state]
+        this.currentState.enter()
     }
 
     checkCollision() {
