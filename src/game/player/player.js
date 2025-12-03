@@ -11,7 +11,6 @@ export class Player {
         this.x = 250;
         this.y = this.game.height - this.height - this.groundMargin;
 
-
         // COLLISION HITBOX ATTRIBUTES //
 
         this.hitbox = {
@@ -20,7 +19,6 @@ export class Player {
             width: 0,
             height: 0
         };
-
 
         // SPRITE FRAME ATTRIBUTES //
         this.frameX = 0;
