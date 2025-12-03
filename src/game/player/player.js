@@ -7,7 +7,7 @@ export class Player {
         this.image = null;
         this.width = 0;
         this.height = 0;
-        this.groundMargin = 290;
+        this.groundMargin = 120;
         this.x = 250;
         this.y = this.game.height - this.height - this.groundMargin;
 
@@ -63,6 +63,15 @@ export class Player {
 
         // SWITCHING STATES BY KEYS //
         this.currentState.handleInput(this.inputs.keys)
+
+        // MOVEMENTS //
+        this.y += this.velocityY;
+        // console.log(this.velocityY)
+        if (!this.onGround()) this.velocityY += this.gravity;
+        else this.velocityY = 0;
+
+        // SET VERTICAL BOUNDERY //
+        if (this.y > this.game.height - this.height - this.groundMargin) this.y = this.game.height - this.height - this.groundMargin;
     }
 
     draw(context) {
