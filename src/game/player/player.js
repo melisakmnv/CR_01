@@ -60,6 +60,9 @@ export class Player {
                 this.frameTimer += deltaTime;
             }
         }
+
+        // SWITCHING STATES BY KEYS //
+        this.currentState.handleInput(this.inputs.keys)
     }
 
     draw(context) {
